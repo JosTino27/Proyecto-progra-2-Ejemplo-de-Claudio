@@ -50,7 +50,7 @@
             this.label1.Font = new System.Drawing.Font("Tahoma", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.Location = new System.Drawing.Point(29, 35);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(100, 19);
+            this.label1.Size = new System.Drawing.Size(517, 29);
             this.label1.TabIndex = 0;
             this.label1.Text = "CALENDARIO DE APLICACIONES POR DÍA";
             // 
@@ -87,7 +87,7 @@
             this.lblAnio.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAnio.Location = new System.Drawing.Point(6, 33);
             this.lblAnio.Name = "lblAnio";
-            this.lblAnio.Size = new System.Drawing.Size(100, 19);
+            this.lblAnio.Size = new System.Drawing.Size(47, 19);
             this.lblAnio.TabIndex = 3;
             this.lblAnio.Text = "Año:";
             // 
@@ -149,6 +149,7 @@
             this.calAplicaciones.MaxSelectionCount = 1;
             this.calAplicaciones.Name = "calAplicaciones";
             this.calAplicaciones.TabIndex = 7;
+            this.calAplicaciones.DateChanged += new System.Windows.Forms.DateRangeEventHandler(this.calAplicaciones_DateChanged);
             this.calAplicaciones.DateSelected += new System.Windows.Forms.DateRangeEventHandler(this.calAplicaciones_DateSelected);
             // 
             // lblInfo
@@ -158,7 +159,8 @@
             this.lblInfo.Name = "lblInfo";
             this.lblInfo.Size = new System.Drawing.Size(230, 50);
             this.lblInfo.TabIndex = 8;
-            this.lblInfo.Text = "Los días en negrita tienen aplicaciones. Haga clic en un día para ver solo ese día.";
+            this.lblInfo.Text = "Los días en negrita tienen aplicaciones. Haga clic en un día para ver solo ese dí" +
+    "a.";
             // 
             // dgvReporte
             // 
@@ -178,16 +180,16 @@
             this.lblTotal.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotal.Location = new System.Drawing.Point(290, 705);
             this.lblTotal.Name = "lblTotal";
-            this.lblTotal.Size = new System.Drawing.Size(100, 19);
+            this.lblTotal.Size = new System.Drawing.Size(187, 19);
             this.lblTotal.TabIndex = 10;
             this.lblTotal.Text = "Total de aplicaciones:";
             // 
             // txtTotal
             // 
-            this.txtTotal.ReadOnly = true;
             this.txtTotal.Location = new System.Drawing.Point(496, 704);
             this.txtTotal.Name = "txtTotal";
-            this.txtTotal.Size = new System.Drawing.Size(80, 23);
+            this.txtTotal.ReadOnly = true;
+            this.txtTotal.Size = new System.Drawing.Size(80, 20);
             this.txtTotal.TabIndex = 11;
             // 
             // frmReporteCalendario
@@ -203,8 +205,8 @@
             this.Controls.Add(this.dgvReporte);
             this.Controls.Add(this.lblTotal);
             this.Controls.Add(this.txtTotal);
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Name = "frmReporteCalendario";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Reporte de calendario";
             this.Load += new System.EventHandler(this.frmReporteCalendario_Load);
             this.grpFiltros.ResumeLayout(false);

@@ -105,5 +105,10 @@ namespace ControlAgricola.Presentacion
             calAplicaciones.UpdateBoldedDates();
             txtTotal.Text = "0";
         }
+
+        private void calAplicaciones_DateChanged(object sender, DateRangeEventArgs e)
+        {
+
+        }
     }
 }

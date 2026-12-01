@@ -37,13 +37,13 @@ namespace ControlAgricola.Datos
             {
                 Conexion conex = new Conexion();
                 string sql = "Insert into Agroquimicos Values(" +
-                             agr.id + ", '" +
-                             agr.nombreComercial + "', '" +
-                             agr.reactivo + "', " +
-                             agr.idTipo + ", " +
-                             agr.dosisHectarea.ToString().Replace(",", ".") + ", " +
-                             agr.idUnidad + ", " +
-                             agr.estado + ")";
+                agr.id + ", '" +
+                agr.nombreComercial + "', '" +
+                agr.reactivo + "', " +
+                agr.idTipo + ", " +
+                agr.dosisHectarea.ToString().Replace(",", ".") + ", " +
+                agr.idUnidad + ", " +
+                agr.estado + ")";
 
                 SqlCommand comando = new SqlCommand(sql, conex.Conectar());
                 int cantidad = comando.ExecuteNonQuery();
@@ -65,13 +65,13 @@ namespace ControlAgricola.Datos
             {
                 Conexion conex = new Conexion();
                 string sql = "Update Agroquimicos Set " +
-                             "nombreComercial = '" + agr.nombreComercial + "', " +
-                             "reactivo = '" + agr.reactivo + "', " +
-                             "idTipo = " + agr.idTipo + ", " +
-                             "dosisHectarea = " + agr.dosisHectarea.ToString().Replace(",", ".") + ", " +
-                             "idUnidad = " + agr.idUnidad + ", " +
-                             "estado = " + agr.estado + " " +
-                             "Where id = " + agr.id;
+                "nombreComercial = '" + agr.nombreComercial + "', " +
+                "reactivo = '" + agr.reactivo + "', " +
+                "idTipo = " + agr.idTipo + ", " +
+                "dosisHectarea = " + agr.dosisHectarea.ToString().Replace(",", ".") + ", " +
+                "idUnidad = " + agr.idUnidad + ", " +
+                "estado = " + agr.estado + " " +
+                "Where id = " + agr.id;
 
                 SqlCommand comando = new SqlCommand(sql, conex.Conectar());
                 int cantidad = comando.ExecuteNonQuery();
