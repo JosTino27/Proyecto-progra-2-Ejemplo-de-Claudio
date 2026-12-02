@@ -12,30 +12,37 @@ namespace ControlAgricola.Datos
 {
     internal class DatosCalendario
     {
+        //--Obtiene el siguiente id disponible de la tabla
         public static int SiguienteId()
         {
             try
             {
+                //--Instancia de la clase de conexion a la base de datos
                 Conexion conex = new Conexion();
+                //--Comando sql para trabajar
                 string sql = "Select ISNULL(MAX(id), 0) + 1 from Calendario";
-                SqlCommand comando = new SqlCommand(sql, conex.Conectar());
-                int siguiente = (int)comando.ExecuteScalar();
-                conex.Desconectar();
+                SqlCommand comando = new SqlCommand(sql, conex.Conectar());//--Prepara el comando con la conexion abierta
+                int siguiente = (int)comando.ExecuteScalar();//--consulta que devuelve un solo valor
+                conex.Desconectar();//--Cerramos la conexion a la base de datos
                 return siguiente;
             }
-            catch (Exception ex)
+            catch (Exception ex)//--Si ocurre un error en la base de datos
             {
+                //--message box para mostrar el error
                 MessageBox.Show(ex.Message, "Aviso",
                                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return 0;
             }
         }
 
+        //--Inserta el registro en la base de datos
         public static bool Guardar(Calendario cal)
         {
             try
             {
+                //--Instancia de la clase de conexion a la base de datos
                 Conexion conex = new Conexion();
+                //--Comando sql para trabajar
                 string sql = "Insert into Calendario Values(" +
                              cal.id + ", " +
                              cal.idLote + ", " +
@@ -44,14 +51,15 @@ namespace ControlAgricola.Datos
                              cal.diasDespuesSiembra + ", '" +
                              cal.fecha.ToString("yyyy-MM-dd") + "')";
 
-                SqlCommand comando = new SqlCommand(sql, conex.Conectar());
-                int cantidad = comando.ExecuteNonQuery();
-                conex.Desconectar();
+                SqlCommand comando = new SqlCommand(sql, conex.Conectar());//--Prepara el comando con la conexion abierta
+                int cantidad = comando.ExecuteNonQuery();//--consulta que no es de seleccion
+                conex.Desconectar();//--Cerramos la conexion a la base de datos
 
-                return cantidad == 1;
+                return cantidad == 1;//--true si se afecto un registro
             }
-            catch (Exception ex)
+            catch (Exception ex)//--Si ocurre un error en la base de datos
             {
+                //--message box para mostrar el error
                 MessageBox.Show(ex.Message, "Aviso",
                                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
@@ -63,16 +71,19 @@ namespace ControlAgricola.Datos
         {
             try
             {
+                //--Instancia de la clase de conexion a la base de datos
                 Conexion conex = new Conexion();
+                //--Comando sql para trabajar
                 string sql = "Select COUNT(*) from Calendario where idLote in " +
                              "(Select id from Lotes where idCultivo = " + idCultivo + ")";
-                SqlCommand comando = new SqlCommand(sql, conex.Conectar());
-                int cantidad = (int)comando.ExecuteScalar();
-                conex.Desconectar();
+                SqlCommand comando = new SqlCommand(sql, conex.Conectar());//--Prepara el comando con la conexion abierta
+                int cantidad = (int)comando.ExecuteScalar();//--consulta que devuelve un solo valor
+                conex.Desconectar();//--Cerramos la conexion a la base de datos
                 return cantidad;
             }
-            catch (Exception ex)
+            catch (Exception ex)//--Si ocurre un error en la base de datos
             {
+                //--message box para mostrar el error
                 MessageBox.Show(ex.Message, "Aviso",
                                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return 0;
@@ -84,16 +95,19 @@ namespace ControlAgricola.Datos
         {
             try
             {
+                //--Instancia de la clase de conexion a la base de datos
                 Conexion conex = new Conexion();
+                //--Comando sql para trabajar
                 string sql = "Delete from Calendario where idLote in " +
                              "(Select id from Lotes where idCultivo = " + idCultivo + ")";
-                SqlCommand comando = new SqlCommand(sql, conex.Conectar());
-                comando.ExecuteNonQuery();
-                conex.Desconectar();
+                SqlCommand comando = new SqlCommand(sql, conex.Conectar());//--Prepara el comando con la conexion abierta
+                comando.ExecuteNonQuery();//--consulta que no es de seleccion
+                conex.Desconectar();//--Cerramos la conexion a la base de datos
                 return true;
             }
-            catch (Exception ex)
+            catch (Exception ex)//--Si ocurre un error en la base de datos
             {
+                //--message box para mostrar el error
                 MessageBox.Show(ex.Message, "Aviso",
                                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
@@ -105,7 +119,9 @@ namespace ControlAgricola.Datos
         {
             try
             {
+                //--Instancia de la clase de conexion a la base de datos
                 Conexion conex = new Conexion();
+                //--Comando sql para trabajar
                 string sql = "Select CONVERT(varchar(10), ca.fecha, 103) as Fecha, l.nombre as Lote, " +
                              "a.nombre as Aplicacion, ca.diasDespuesSiembra as Dias, p.nombre as Paquete " +
                              "from Calendario ca " +
@@ -113,15 +129,16 @@ namespace ControlAgricola.Datos
                              "inner join Aplicaciones a on ca.idAplicacion = a.id " +
                              "inner join Paquetes p on ca.idPaquete = p.id " +
                              "where l.idCultivo = " + idCultivo + " order by ca.fecha";
-                SqlCommand comando = new SqlCommand(sql, conex.Conectar());
-                SqlDataReader dr = comando.ExecuteReader();
-                DataTable tabla = new DataTable();
-                tabla.Load(dr);
-                conex.Desconectar();
+                SqlCommand comando = new SqlCommand(sql, conex.Conectar());//--Prepara el comando con la conexion abierta
+                SqlDataReader dr = comando.ExecuteReader();//--Almacenar localmente los datos de la consulta
+                DataTable tabla = new DataTable();//--Tabla donde se cargan los datos
+                tabla.Load(dr);//--Cargado en una tabla los datos de la consulta sql
+                conex.Desconectar();//--Cerramos la conexion a la base de datos
                 return tabla;
             }
-            catch (Exception ex)
+            catch (Exception ex)//--Si ocurre un error en la base de datos
             {
+                //--message box para mostrar el error
                 MessageBox.Show(ex.Message, "Aviso",
                                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return null;
@@ -133,7 +150,9 @@ namespace ControlAgricola.Datos
         {
             try
             {
+                //--Instancia de la clase de conexion a la base de datos
                 Conexion conex = new Conexion();
+                //--Comando sql para trabajar
                 string sql = "Select CONVERT(varchar(10), ca.fecha, 103) as Fecha, l.nombre as Lote, " +
                              "cu.nombre as Cultivo, a.nombre as Aplicacion " +
                              "from Calendario ca " +
@@ -141,15 +160,16 @@ namespace ControlAgricola.Datos
                              "inner join Cultivos cu on l.idCultivo = cu.id " +
                              "inner join Aplicaciones a on ca.idAplicacion = a.id " +
                              "where YEAR(ca.fecha) = " + anio + " order by ca.fecha";
-                SqlCommand comando = new SqlCommand(sql, conex.Conectar());
-                SqlDataReader dr = comando.ExecuteReader();
-                DataTable tabla = new DataTable();
-                tabla.Load(dr);
-                conex.Desconectar();
+                SqlCommand comando = new SqlCommand(sql, conex.Conectar());//--Prepara el comando con la conexion abierta
+                SqlDataReader dr = comando.ExecuteReader();//--Almacenar localmente los datos de la consulta
+                DataTable tabla = new DataTable();//--Tabla donde se cargan los datos
+                tabla.Load(dr);//--Cargado en una tabla los datos de la consulta sql
+                conex.Desconectar();//--Cerramos la conexion a la base de datos
                 return tabla;
             }
-            catch (Exception ex)
+            catch (Exception ex)//--Si ocurre un error en la base de datos
             {
+                //--message box para mostrar el error
                 MessageBox.Show(ex.Message, "Aviso",
                                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return null;
@@ -161,7 +181,9 @@ namespace ControlAgricola.Datos
         {
             try
             {
+                //--Instancia de la clase de conexion a la base de datos
                 Conexion conex = new Conexion();
+                //--Comando sql para trabajar
                 string sql = "Select CONVERT(varchar(10), ca.fecha, 103) as Fecha, l.nombre as Lote, " +
                              "cu.nombre as Cultivo, a.nombre as Aplicacion " +
                              "from Calendario ca " +
@@ -169,15 +191,16 @@ namespace ControlAgricola.Datos
                              "inner join Cultivos cu on l.idCultivo = cu.id " +
                              "inner join Aplicaciones a on ca.idAplicacion = a.id " +
                              "where ca.fecha = '" + fecha.ToString("yyyy-MM-dd") + "'";
-                SqlCommand comando = new SqlCommand(sql, conex.Conectar());
-                SqlDataReader dr = comando.ExecuteReader();
-                DataTable tabla = new DataTable();
-                tabla.Load(dr);
-                conex.Desconectar();
+                SqlCommand comando = new SqlCommand(sql, conex.Conectar());//--Prepara el comando con la conexion abierta
+                SqlDataReader dr = comando.ExecuteReader();//--Almacenar localmente los datos de la consulta
+                DataTable tabla = new DataTable();//--Tabla donde se cargan los datos
+                tabla.Load(dr);//--Cargado en una tabla los datos de la consulta sql
+                conex.Desconectar();//--Cerramos la conexion a la base de datos
                 return tabla;
             }
-            catch (Exception ex)
+            catch (Exception ex)//--Si ocurre un error en la base de datos
             {
+                //--message box para mostrar el error
                 MessageBox.Show(ex.Message, "Aviso",
                                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return null;
@@ -190,19 +213,23 @@ namespace ControlAgricola.Datos
             List<DateTime> lista = new List<DateTime>();
             try
             {
+                //--Instancia de la clase de conexion a la base de datos
                 Conexion conex = new Conexion();
+                //--Comando sql para trabajar
                 string sql = "Select distinct fecha from Calendario where YEAR(fecha) = " + anio + " order by fecha";
-                SqlCommand comando = new SqlCommand(sql, conex.Conectar());
-                SqlDataReader dr = comando.ExecuteReader();
+                SqlCommand comando = new SqlCommand(sql, conex.Conectar());//--Prepara el comando con la conexion abierta
+                SqlDataReader dr = comando.ExecuteReader();//--Almacenar localmente los datos de la consulta
 
+                //--Recorre cada registro que devolvio la consulta
                 while (dr.Read())
                 {
-                    lista.Add((DateTime)dr["fecha"]);
+                    lista.Add((DateTime)dr["fecha"]);//--Agrega el objeto a la lista
                 }
-                conex.Desconectar();
+                conex.Desconectar();//--Cerramos la conexion a la base de datos
             }
-            catch (Exception ex)
+            catch (Exception ex)//--Si ocurre un error en la base de datos
             {
+                //--message box para mostrar el error
                 MessageBox.Show(ex.Message, "Aviso",
                                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
@@ -215,7 +242,9 @@ namespace ControlAgricola.Datos
         {
             try
             {
+                //--Instancia de la clase de conexion a la base de datos
                 Conexion conex = new Conexion();
+                //--Comando sql para trabajar
                 string sql = "Select cu.nombre as Cultivo, ag.nombreComercial as Agroquimico, " +
                              "CAST(SUM(d.dosisHectarea * l.hectareaje) as decimal(18,2)) as Cantidad, u.nombre as Unidad " +
                              "from Calendario ca " +
@@ -227,15 +256,16 @@ namespace ControlAgricola.Datos
                              "where ca.fecha between '" + inicio.ToString("yyyy-MM-dd") + "' and '" + fin.ToString("yyyy-MM-dd") + "' " +
                              "group by cu.nombre, ag.nombreComercial, u.nombre " +
                              "order by cu.nombre, ag.nombreComercial";
-                SqlCommand comando = new SqlCommand(sql, conex.Conectar());
-                SqlDataReader dr = comando.ExecuteReader();
-                DataTable tabla = new DataTable();
-                tabla.Load(dr);
-                conex.Desconectar();
+                SqlCommand comando = new SqlCommand(sql, conex.Conectar());//--Prepara el comando con la conexion abierta
+                SqlDataReader dr = comando.ExecuteReader();//--Almacenar localmente los datos de la consulta
+                DataTable tabla = new DataTable();//--Tabla donde se cargan los datos
+                tabla.Load(dr);//--Cargado en una tabla los datos de la consulta sql
+                conex.Desconectar();//--Cerramos la conexion a la base de datos
                 return tabla;
             }
-            catch (Exception ex)
+            catch (Exception ex)//--Si ocurre un error en la base de datos
             {
+                //--message box para mostrar el error
                 MessageBox.Show(ex.Message, "Aviso",
                                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return null;

@@ -16,28 +16,32 @@ namespace ControlAgricola.Presentacion
     {
         public frmLogin()
         {
-            InitializeComponent();
+            InitializeComponent();//--Carga los controles del diseño
         }
 
+        //--Al abrir la ventana
         private void frmLogin_Load(object sender, EventArgs e)
         {
 
         }
 
-        // Valida los campos e inicia sesión si el usuario existe y está activo
+        //--Valida los campos e inicia sesión si el usuario existe y está activo
         private void btnIngresar_Click(object sender, EventArgs e)
         {
-            string error = "";
+            string error = "";//--Acumula los campos que faltan
 
-            if (txtUsuario.Text.Equals(""))
+            //--Validar usuario
+            if (txtUsuario.Text.Equals(""))//--Campo vacio
             {
                 error += " --Usuario-- ";
             }
-            if (txtClave.Text.Equals(""))
+            //--Validar clave
+            if (txtClave.Text.Equals(""))//--Campo vacio
             {
                 error += " --Clave-- ";
             }
 
+            //--Si hay campos vacios
             if (!error.Equals(""))
             {
                 MessageBox.Show("Debe completar los campos de: " + error,
@@ -48,9 +52,10 @@ namespace ControlAgricola.Presentacion
             }
             else
             {
+                //--Comprobar usuario y clave en la base de datos
                 Usuario usuario = DatosUsuarios.Login(txtUsuario.Text, txtClave.Text);
 
-                if (usuario == null)
+                if (usuario == null)//--No existe o la clave no coincide
                 {
                     MessageBox.Show("Usuario o clave incorrectos.",
                         "Error",
@@ -58,7 +63,7 @@ namespace ControlAgricola.Presentacion
                         MessageBoxIcon.Error
                         );
                 }
-                else if (usuario.estado == 0)
+                else if (usuario.estado == 0)//--Usuario inactivo no puede entrar
                 {
                     MessageBox.Show("El usuario está inactivo, no puede ingresar.",
                         "Error",
@@ -68,17 +73,18 @@ namespace ControlAgricola.Presentacion
                 }
                 else
                 {
-                    DatosUsuarios.usuarioActual = usuario;
+                    DatosUsuarios.usuarioActual = usuario;//--Guarda quien inicio sesion
                     frmPrincipal menu = new frmPrincipal();
-                    menu.ShowDialog();
-                    txtClave.Text = "";
+                    menu.ShowDialog();//--Abre el menu principal
+                    txtClave.Text = "";//--Al cerrar sesion borra la clave
                 }
             }
         }
 
+        //--Boton salir
         private void btnSalir_Click(object sender, EventArgs e)
         {
-            Application.Exit();
+            Application.Exit();//--Cierra toda la aplicacion
         }
     }
 }

@@ -15,30 +15,37 @@ namespace ControlAgricola.Datos
         // Usuario que inició sesión (se usa en el menú principal)
         public static Usuario usuarioActual;
 
+        //--Obtiene el siguiente id disponible de la tabla
         public static int SiguienteId()
         {
             try
             {
+                //--Instancia de la clase de conexion a la base de datos
                 Conexion conex = new Conexion();
+                //--Comando sql para trabajar
                 string sql = "Select ISNULL(MAX(id), 0) + 1 from Usuarios";
-                SqlCommand comando = new SqlCommand(sql, conex.Conectar());
-                int siguiente = (int)comando.ExecuteScalar();
-                conex.Desconectar();
+                SqlCommand comando = new SqlCommand(sql, conex.Conectar());//--Prepara el comando con la conexion abierta
+                int siguiente = (int)comando.ExecuteScalar();//--consulta que devuelve un solo valor
+                conex.Desconectar();//--Cerramos la conexion a la base de datos
                 return siguiente;
             }
-            catch (Exception ex)
+            catch (Exception ex)//--Si ocurre un error en la base de datos
             {
+                //--message box para mostrar el error
                 MessageBox.Show(ex.Message, "Aviso",
                                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return 0;
             }
         }
 
+        //--Inserta el registro en la base de datos
         public static bool Guardar(Usuario usr)
         {
             try
             {
+                //--Instancia de la clase de conexion a la base de datos
                 Conexion conex = new Conexion();
+                //--Comando sql para trabajar
                 string sql = "Insert into Usuarios Values(" +
                              usr.id + ", '" +
                              usr.identificacion + "', '" +
@@ -48,9 +55,9 @@ namespace ControlAgricola.Datos
                              usr.idRol + ", " +
                              usr.estado + ")";
 
-                SqlCommand comando = new SqlCommand(sql, conex.Conectar());
-                int cantidad = comando.ExecuteNonQuery();
-                conex.Desconectar();
+                SqlCommand comando = new SqlCommand(sql, conex.Conectar());//--Prepara el comando con la conexion abierta
+                int cantidad = comando.ExecuteNonQuery();//--consulta que no es de seleccion
+                conex.Desconectar();//--Cerramos la conexion a la base de datos
 
                 if (cantidad == 1)
                 {
@@ -61,19 +68,23 @@ namespace ControlAgricola.Datos
                     return false;
                 }
             }
-            catch (Exception ex)
+            catch (Exception ex)//--Si ocurre un error en la base de datos
             {
+                //--message box para mostrar el error
                 MessageBox.Show(ex.Message, "Aviso",
                                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
         }
 
+        //--Actualiza el registro en la base de datos
         public static bool Modificar(Usuario usr)
         {
             try
             {
+                //--Instancia de la clase de conexion a la base de datos
                 Conexion conex = new Conexion();
+                //--Comando sql para trabajar
                 string sql = "Update Usuarios Set " +
                              "nombreCompleto = '" + usr.nombreCompleto + "', " +
                              "nomUsuario = '" + usr.nomUsuario + "', " +
@@ -82,9 +93,9 @@ namespace ControlAgricola.Datos
                              "estado = " + usr.estado + " " +
                              "Where id = " + usr.id;
 
-                SqlCommand comando = new SqlCommand(sql, conex.Conectar());
-                int cantidad = comando.ExecuteNonQuery();
-                conex.Desconectar();
+                SqlCommand comando = new SqlCommand(sql, conex.Conectar());//--Prepara el comando con la conexion abierta
+                int cantidad = comando.ExecuteNonQuery();//--consulta que no es de seleccion
+                conex.Desconectar();//--Cerramos la conexion a la base de datos
 
                 if (cantidad == 1)
                 {
@@ -95,28 +106,33 @@ namespace ControlAgricola.Datos
                     return false;
                 }
             }
-            catch (Exception ex)
+            catch (Exception ex)//--Si ocurre un error en la base de datos
             {
+                //--message box para mostrar el error
                 MessageBox.Show(ex.Message, "Aviso",
                                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
         }
 
+        //--Elimina el registro de la base de datos
         public static bool Borrar(int id)
         {
             try
             {
+                //--Instancia de la clase de conexion a la base de datos
                 Conexion conex = new Conexion();
+                //--Comando sql para trabajar
                 string sql = "Delete from Usuarios Where id = " + id;
-                SqlCommand comando = new SqlCommand(sql, conex.Conectar());
-                int cantidad = comando.ExecuteNonQuery();
-                conex.Desconectar();
+                SqlCommand comando = new SqlCommand(sql, conex.Conectar());//--Prepara el comando con la conexion abierta
+                int cantidad = comando.ExecuteNonQuery();//--consulta que no es de seleccion
+                conex.Desconectar();//--Cerramos la conexion a la base de datos
 
-                return cantidad == 1;
+                return cantidad == 1;//--true si se afecto un registro
             }
-            catch (Exception ex)
+            catch (Exception ex)//--Si ocurre un error en la base de datos
             {
+                //--message box para mostrar el error
                 MessageBox.Show(ex.Message, "Aviso",
                                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
@@ -128,11 +144,14 @@ namespace ControlAgricola.Datos
         {
             try
             {
+                //--Instancia de la clase de conexion a la base de datos
                 Conexion conex = new Conexion();
+                //--Comando sql para trabajar
                 string sql = "Select * from Usuarios where identificacion = '" + identificacion + "'";
-                SqlCommand comando = new SqlCommand(sql, conex.Conectar());
-                SqlDataReader dr = comando.ExecuteReader();
+                SqlCommand comando = new SqlCommand(sql, conex.Conectar());//--Prepara el comando con la conexion abierta
+                SqlDataReader dr = comando.ExecuteReader();//--Almacenar localmente los datos de la consulta
 
+                //--Si encontro el registro lo pasa al objeto
                 if (dr.Read())
                 {
                     Usuario usr = new Usuario();
@@ -144,17 +163,18 @@ namespace ControlAgricola.Datos
                     usr.idRol = (int)dr["idRol"];
                     usr.estado = (int)dr["estado"];
 
-                    conex.Desconectar();
+                    conex.Desconectar();//--Cerramos la conexion a la base de datos
                     return usr;
                 }
                 else
                 {
-                    conex.Desconectar();
+                    conex.Desconectar();//--Cerramos la conexion a la base de datos
                     return null;
                 }
             }
-            catch (Exception ex)
+            catch (Exception ex)//--Si ocurre un error en la base de datos
             {
+                //--message box para mostrar el error
                 MessageBox.Show(ex.Message, "Aviso",
                                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return null;
@@ -166,11 +186,14 @@ namespace ControlAgricola.Datos
         {
             try
             {
+                //--Instancia de la clase de conexion a la base de datos
                 Conexion conex = new Conexion();
+                //--Comando sql para trabajar
                 string sql = "Select * from Usuarios where nomUsuario = '" + nomUsuario + "'";
-                SqlCommand comando = new SqlCommand(sql, conex.Conectar());
-                SqlDataReader dr = comando.ExecuteReader();
+                SqlCommand comando = new SqlCommand(sql, conex.Conectar());//--Prepara el comando con la conexion abierta
+                SqlDataReader dr = comando.ExecuteReader();//--Almacenar localmente los datos de la consulta
 
+                //--Si encontro el registro lo pasa al objeto
                 if (dr.Read())
                 {
                     Usuario usr = new Usuario();
@@ -182,17 +205,18 @@ namespace ControlAgricola.Datos
                     usr.idRol = (int)dr["idRol"];
                     usr.estado = (int)dr["estado"];
 
-                    conex.Desconectar();
+                    conex.Desconectar();//--Cerramos la conexion a la base de datos
                     return usr;
                 }
                 else
                 {
-                    conex.Desconectar();
+                    conex.Desconectar();//--Cerramos la conexion a la base de datos
                     return null;
                 }
             }
-            catch (Exception ex)
+            catch (Exception ex)//--Si ocurre un error en la base de datos
             {
+                //--message box para mostrar el error
                 MessageBox.Show(ex.Message, "Aviso",
                                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return null;
@@ -204,12 +228,15 @@ namespace ControlAgricola.Datos
         {
             try
             {
+                //--Instancia de la clase de conexion a la base de datos
                 Conexion conex = new Conexion();
+                //--Comando sql para trabajar
                 string sql = "Select * from Usuarios where nomUsuario = '" + nomUsuario + "' " +
                              "and clave = '" + clave + "'";
-                SqlCommand comando = new SqlCommand(sql, conex.Conectar());
-                SqlDataReader dr = comando.ExecuteReader();
+                SqlCommand comando = new SqlCommand(sql, conex.Conectar());//--Prepara el comando con la conexion abierta
+                SqlDataReader dr = comando.ExecuteReader();//--Almacenar localmente los datos de la consulta
 
+                //--Si encontro el registro lo pasa al objeto
                 if (dr.Read())
                 {
                     Usuario usr = new Usuario();
@@ -221,17 +248,18 @@ namespace ControlAgricola.Datos
                     usr.idRol = (int)dr["idRol"];
                     usr.estado = (int)dr["estado"];
 
-                    conex.Desconectar();
+                    conex.Desconectar();//--Cerramos la conexion a la base de datos
                     return usr;
                 }
                 else
                 {
-                    conex.Desconectar();
+                    conex.Desconectar();//--Cerramos la conexion a la base de datos
                     return null;
                 }
             }
-            catch (Exception ex)
+            catch (Exception ex)//--Si ocurre un error en la base de datos
             {
+                //--message box para mostrar el error
                 MessageBox.Show(ex.Message, "Aviso",
                                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return null;
@@ -243,20 +271,23 @@ namespace ControlAgricola.Datos
         {
             try
             {
+                //--Instancia de la clase de conexion a la base de datos
                 Conexion conex = new Conexion();
+                //--Comando sql para trabajar
                 string sql = "Select u.id as Id, u.identificacion as Identificacion, " +
                              "u.nombreCompleto as Nombre, u.nomUsuario as Usuario, r.nombre as Tipo, " +
                              "CASE WHEN u.estado = 1 THEN 'Activo' ELSE 'Inactivo' END as Estado " +
                              "from Usuarios u inner join Roles r on u.idRol = r.id";
-                SqlCommand comando = new SqlCommand(sql, conex.Conectar());
-                SqlDataReader dr = comando.ExecuteReader();
-                DataTable tabla = new DataTable();
-                tabla.Load(dr);
-                conex.Desconectar();
+                SqlCommand comando = new SqlCommand(sql, conex.Conectar());//--Prepara el comando con la conexion abierta
+                SqlDataReader dr = comando.ExecuteReader();//--Almacenar localmente los datos de la consulta
+                DataTable tabla = new DataTable();//--Tabla donde se cargan los datos
+                tabla.Load(dr);//--Cargado en una tabla los datos de la consulta sql
+                conex.Desconectar();//--Cerramos la conexion a la base de datos
                 return tabla;
             }
-            catch (Exception ex)
+            catch (Exception ex)//--Si ocurre un error en la base de datos
             {
+                //--message box para mostrar el error
                 MessageBox.Show(ex.Message, "Aviso",
                                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return null;

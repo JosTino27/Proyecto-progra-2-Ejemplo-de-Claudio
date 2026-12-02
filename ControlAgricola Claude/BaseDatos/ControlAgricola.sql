@@ -1,6 +1,8 @@
 ﻿Create database AgricolaLos3Patitos
 
+
 Use AgricolaLos3Patitos
+
 
 Create Table Roles (
 id 		Integer Not Null Primary Key,

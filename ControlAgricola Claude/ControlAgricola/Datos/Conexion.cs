@@ -36,7 +36,7 @@ namespace ControlAgricola.Datos
                 con.Open();
                 return con;
             }
-            catch (Exception ex)
+            catch (Exception ex)//--Si ocurre un error en la base de datos
             {
                 return null;
             }
@@ -49,7 +49,7 @@ namespace ControlAgricola.Datos
                 con.Close();
                 return true;
             }
-            catch (Exception ex)
+            catch (Exception ex)//--Si ocurre un error en la base de datos
             {
                 return false;
             }

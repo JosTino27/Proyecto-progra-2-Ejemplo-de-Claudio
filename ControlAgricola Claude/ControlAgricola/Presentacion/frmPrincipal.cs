@@ -15,7 +15,7 @@ namespace ControlAgricola.Presentacion
     {
         public frmPrincipal()
         {
-            InitializeComponent();
+            InitializeComponent();//--Carga los controles del diseño
         }
 
         //metodo para abrir ventana dentro de un panel
@@ -35,6 +35,7 @@ namespace ControlAgricola.Presentacion
             fh.Show();
         }
 
+        //--Al abrir la ventana
         private void frmPrincipal_Load(object sender, EventArgs e)
         {
             if (DatosUsuarios.usuarioActual != null)
@@ -50,7 +51,7 @@ namespace ControlAgricola.Presentacion
                 }
                 else
                 {
-                    // El digitador no puede administrar usuarios ni crear lotes
+                    //--El digitador no puede administrar usuarios ni crear lotes
                     lblTipoUsuario.Text = "Digitador";
                     btnUsuarios.Visible = false;
                     btnLotes.Visible = false;
@@ -58,7 +59,7 @@ namespace ControlAgricola.Presentacion
             }
         }
 
-        // Muestra u oculta el submenú de mantenimientos
+        //--Muestra u oculta el submenú de mantenimientos
         private void btnMantenimientos_Click(object sender, EventArgs e)
         {
             if (pnlSubMantenimientos.Visible == true)
@@ -106,7 +107,7 @@ namespace ControlAgricola.Presentacion
             abrirFormH(new frmCalendarizacion());
         }
 
-        // Muestra u oculta el submenú de reportes
+        //--Muestra u oculta el submenú de reportes
         private void btnReportes_Click(object sender, EventArgs e)
         {
             if (pnlSubReportes.Visible == true)
@@ -129,11 +130,11 @@ namespace ControlAgricola.Presentacion
             abrirFormH(new frmReporteAgroquimicos());
         }
 
-        // Borra la sesión actual y vuelve al login
+        //--Borra la sesión actual y vuelve al login
         private void btnCerrarSesion_Click(object sender, EventArgs e)
         {
             DatosUsuarios.usuarioActual = null;
-            this.Close();
+            this.Close();//--Cierra la ventana
         }
     }
 }
